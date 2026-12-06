@@ -186,7 +186,7 @@ Resposta:
   (`trigger="interval", hours=6`). A primeira execução ocorre 6h após a API subir.
 - A rotina `check_flights_job` (`app/scheduler/tasks.py`):
   1. carrega os monitoramentos salvos;
-  2. **filtra apenas destinos `MAD` (Madri) e `FCO` (Roma)** — ajuste essa lista no
+  2. **filtra apenas destinos `AUA` (Aruba) e `CUN` (Cancún)** — ajuste essa lista no
      código para monitorar outras rotas;
   3. busca os voos e, para cada resultado, decide se envia alerta.
 
