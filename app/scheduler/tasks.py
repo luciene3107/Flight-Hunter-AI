@@ -23,6 +23,10 @@ def check_flights_job():
         _job_lock.release()
 
 
+# Destinos monitorados: Aruba e Cancun
+MONITORED_DESTINATIONS = ["AUA", "CUN"]
+
+
 def _check_flights():
 
     print("⏰ [Scheduler] Executando rotina automática de monitoramento de voos...")
@@ -35,11 +39,11 @@ def _check_flights():
 
         searches = repository.get_all()
 
-        # Monitorar somente Madrid e Roma
+        # Monitorar somente os destinos da lista (Aruba e Cancun)
         searches = [
             search
             for search in searches
-            if search.destination in ["MAD", "FCO"]
+            if search.destination in MONITORED_DESTINATIONS
         ]
 
         if not searches:
