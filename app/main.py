@@ -115,6 +115,18 @@ def run_check(background_tasks: BackgroundTasks):
     return {"status": "accepted"}
 
 
+@app.post("/test-telegram", dependencies=[Depends(require_cron_key)])
+def test_telegram():
+    """Envia uma mensagem de teste e mostra se o Telegram aceitou (ou o motivo da recusa)."""
+
+    from app.services.telegram_service import TelegramService
+
+    telegram = TelegramService()
+    ok = telegram.send_message("✅ Teste do Flight Hunter AI: o Telegram esta funcionando.")
+
+    return {"sent": ok, "error": telegram.last_error}
+
+
 @app.post("/ask", dependencies=[Depends(require_api_key)])
 def ask(request: AskRequest):
     """Pergunta em linguagem natural: o agente (Claude) decide o que buscar."""
