@@ -4,6 +4,7 @@ from app.database.connection import SessionLocal
 from app.repositories.flight_repository import FlightRepository
 from app.repositories.flight_alert_repository import FlightAlertRepository
 from app.services.flight_service import FlightService
+from app.core.logger import logger
 from app.services.telegram_service import TelegramService
 
 
@@ -91,12 +92,21 @@ def _check_flights():
                         f"🎯 Seu teto: *R$ {search_model.max_price:.2f}*"
                     )
 
-                    telegram.send_message(message)
+                    # So marca como "ja avisado" se o Telegram confirmou o envio;
+                    # senao o voo seria silenciado por 24h sem a usuaria ter sido avisada.
+                    if telegram.send_message(message):
 
-                    alert_repository.save(
-                        flight,
-                        search_model
-                    )
+                        alert_repository.save(
+                            flight,
+                            search_model
+                        )
+
+                    else:
+
+                        logger.error(
+                            f"Alerta NAO enviado para {flight.flight_number}: "
+                            f"{telegram.last_error}"
+                        )
 
     except Exception as e:
         print(f"❌ [Scheduler] Erro ao executar monitoramento: {e}")
